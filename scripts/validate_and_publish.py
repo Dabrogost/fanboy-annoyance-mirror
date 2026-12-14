@@ -36,6 +36,10 @@ def main() -> int:
         raise SystemExit("Rejected: not a filter-list response")
     if "Fanboy's Annoyance List" not in text[:1500]:
         raise SystemExit("Rejected: unexpected list title")
+    if "Mirror / Modification notice:" not in text[:3000]:
+        raise SystemExit("Rejected: missing mirror modification notice")
+    if "The EasyList authors (https://easylist.to/)" not in text[:3000]:
+        raise SystemExit("Rejected: missing required EasyList attribution")
     if any(line.lstrip().startswith("%include ") for line in lines):
         raise SystemExit("Rejected: unresolved EasyList template includes")
 

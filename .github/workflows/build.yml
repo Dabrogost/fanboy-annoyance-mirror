@@ -38,6 +38,25 @@ jobs:
           # Start with the official Fanboy Annoyance uBO template.
           cp fanboy-annoyance-uBO.template combined.template
 
+          # Insert mirror attribution and modification notice right after the upstream header.
+          awk '
+            { print }
+            /^%include easylist:template_header[.]txt%$/ {
+              print "!"
+              print "! Mirror / Modification notice:"
+              print "! This file is an independent, modified combined build generated from upstream"
+              print "! EasyList sources by https://github.com/Dabrogost/fanboy-annoyance-mirror"
+              print "! (not affiliated with or endorsed by EasyList/Fanboy). In addition to"
+              print "! fanboy-annoyance-uBO.template, it appends Fanboy Agegate (including"
+              print "! fanboy_agegate_specific_block.txt) and Fanboy Newsletter Shopping rules."
+              print "! Attribution: The EasyList authors (https://easylist.to/)"
+              print "! License: GPL-3.0-or-later OR CC-BY-SA-3.0-or-later"
+              print "!          (https://easylist.to/pages/licence.html)"
+              inserted = 1
+            }
+            END { if (!inserted) exit 1 }
+          ' combined.template > combined.template.tmp && mv combined.template.tmp combined.template
+
           # Include Fanboy Agegate.
           # Exclude the duplicate header and repeated includes.
           printf '\n! ---------------- Fanboy Agegate ----------------\n' >> combined.template
@@ -68,6 +87,8 @@ jobs:
           flrender -i easylist=. combined.template ../fanboy-annoyance.candidate.txt
 
           # Verify all additional sources appear in the generated output.
+          grep -Fq 'Mirror / Modification notice:' ../fanboy-annoyance.candidate.txt
+          grep -Fq 'The EasyList authors (https://easylist.to/)' ../fanboy-annoyance.candidate.txt
           grep -Fq 'fanboy_agegate_specific_block.txt' ../fanboy-annoyance.candidate.txt
           grep -Fq 'fanboy_agegate_specific_uBO.txt' ../fanboy-annoyance.candidate.txt
           grep -Fq 'fanboy_newsletter_shopping_specific_block.txt' ../fanboy-annoyance.candidate.txt
