@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
-! Version: 202612200041
+! Version: 202612201057
 ! Title: Fanboy's Annoyance List
-! Last modified: 20 Dec 2026 00:41 UTC
+! Last modified: 20 Dec 2026 10:57 UTC
 ! Expires: 4 days (update frequency)
 ! *** easylist:template_header.txt ***
 ! 
@@ -38515,6 +38515,7 @@ tuta.com##.blog__share
 crowdstrike.com##.blog_main_navigation_top
 butwhytho.net##.bm-social-sharing
 9to5linux.com##.bm-social-top
+bmwblog.com##.bmw-search-follow-widget
 betanews.com##.bn-follow
 betanews.com##.bn-share__inner
 breitbart.com##.bnn-social-share
@@ -38930,6 +38931,7 @@ timesofisrael.com##.google-prefer-module
 techspot.com##.google-preferred
 ringsidenews.com,thehealthsite.com,tmz.com##.google-preferred-btn
 realestate.com.au##.google-preferred-link
+bmwblog.com##.google-preferred-mini
 sammobile.com##.google-preferred-news-source-cta
 cultofmac.com,mlive.com##.google-preferred-source
 9to5google.com,9to5mac.com,9to5toys.com,dronedj.com,mathrubhumi.com,spaceexplored.com##.google-preferred-source-badge
@@ -40563,7 +40565,7 @@ peterchristian.co.uk,peterchristianoutfitters.com###cookie-acceptancce
 roguefitness.com###cookie-agree
 animatetimes.com,flagma.by,klook.com,opl.co.il###cookie-agreement
 shop.naturtrend.com###cookie-appliance-popup-box
-bing.com###cookie-banner
+bing.com,peachymango.org###cookie-banner
 team.repair###cookie-banner-ID
 vehgroshop.be###cookie-bar-modal
 velosure.co.uk###cookie-bar-template
